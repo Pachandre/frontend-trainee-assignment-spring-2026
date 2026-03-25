@@ -1,0 +1,56 @@
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: avito-server
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - OLLAMA_URL=${OLLAMA_URL:-http://ollama:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:3b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - avito-network
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: avito-client
+    environment:
+      - API_BASE_URL=http://localhost:8080
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    networks:
+      - avito-network
+    restart: unless-stopped
+
+  # Optional: Ollama service
+  ollama:
+    image: ollama/ollama:latest
+    container_name: avito-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    networks:
+      - avito-network
+    restart: unless-stopped
+    profiles:
+      - ollama
+
+networks:
+  avito-network:
+    driver: bridge
+
+volumes:
+  ollama_data:

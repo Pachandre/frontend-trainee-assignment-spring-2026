@@ -1,0 +1,62 @@
+.lay-ads-details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 32px 48px;
+  padding-inline: 32px;
+}
+
+#header {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+
+  & #edit {
+    align-self: flex-end;
+  }
+
+  & .row {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+  }
+
+  & .info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  & #price,
+  #title {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+}
+
+.image-row {
+  display: flex;
+  height: 360px;
+	gap: 32px;
+
+  & .cover {
+    width: 480px;
+  }
+
+  & .right {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  & .params {
+    flex-grow: 1;
+
+		& table {
+			gap: 20px;
+		}
+  }
+}

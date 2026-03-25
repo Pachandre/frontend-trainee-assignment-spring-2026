@@ -1,0 +1,28 @@
+#theme-switch {
+	--bar: 12px;
+
+  position: absolute;
+  top: 24px;
+  right: 0;
+  z-index: 10;
+	translate: calc(100% - var(--bar));
+
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 6px;
+	padding-left: var(--bar);
+	border-top-right-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+
+	transition: translate .2s ease;
+
+	&:has(:focus-within) {
+		transition: none;
+		translate: 0%;
+	}
+
+	&:hover {
+		translate: 0%;
+	}
+}

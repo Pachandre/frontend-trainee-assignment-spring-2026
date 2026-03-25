@@ -1,0 +1,7 @@
+.params table {
+	column-gap: 24px;
+}
+
+.params tr :first-child {
+	padding-right: 24px;
+}

@@ -1,0 +1,157 @@
+.lay-ads-list {
+  padding-inline: 32px;
+  padding-block: 12px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#searchbar {
+  display: flex;
+  gap: 24px;
+  padding: 12px;
+}
+
+#options {
+  display: flex;
+  gap: 16px;
+}
+
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 256px;
+  flex-shrink: 0;
+}
+
+#ads-view {
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  gap: 24px;
+}
+
+#main {
+  flex-grow: 1;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#ads {
+  flex-grow: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 16px;
+}
+
+.ant-collapse-body {
+  margin-top: 8px;
+}
+
+#filters .ant-collapse-body,
+#filters .ant-collapse-header {
+  padding: 0 !important;
+}
+
+#filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+#ads.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  justify-content: center;
+  gap: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#ads.grid .card {
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 1fr auto;
+  aspect-ratio: 10 / 14;
+  position: relative;
+  overflow: hidden;
+  max-width: 280px;
+
+  & .category {
+    position: absolute;
+    translate: 16px -50%;
+    bottom: 128px;
+    translate: 16px 50%;
+  }
+
+  & > .cover-container {
+    width: 100%;
+    grid-row: 1;
+  }
+
+  & .cover {
+    width: 100%;
+    height: 100%;
+  }
+
+  & > .info {
+    grid-row: 2;
+    height: 128px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+#ads.list {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 12px;
+}
+
+#ads.list .card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  grid-template-rows: min-content auto;
+  height: 132px;
+
+  & > .cover-container {
+    grid-column: 1;
+    grid-row: span 2;
+    height: 100%;
+
+    & > .cover {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  & > .category {
+    grid-column: 2;
+    grid-row: 1;
+    height: min-content;
+    margin-top: 16px;
+    margin-bottom: -10px;
+    background: none;
+    opacity: 0.6;
+    padding-left: 24px;
+    border: none;
+  }
+
+  & > .info {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0px 24px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+#footer {
+  margin-top: 10px;
+}
